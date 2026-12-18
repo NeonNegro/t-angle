@@ -42,7 +42,7 @@
       await cheerpjInit({ version: 8 });
       cheerpjCreateDisplay(-1, -1, tela);
       status.remove();
-      await cheerpjRunJar('/app/T-Angle.jar');
+      await cheerpjRunJar('/app' + location.pathname.replace(/[^/]*$/, '') + 'T-Angle.jar');
     } catch (e) {
       status.textContent = 'Não foi possível iniciar o jogo: ' + e;
       console.error(e);
