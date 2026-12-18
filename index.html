@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T-Angle</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 16px; padding: 16px;
+    background: #0b0f1a; color: #e8ecf5; font: 16px/1.5 system-ui, sans-serif;
+  }
+  h1 { margin: 0; font-size: 36px; line-height: 1.05; letter-spacing: .02em; }
+  #tela {
+    width: 616px; height: 545px; max-width: 100%;
+    border: 2px solid #2b3550; border-radius: 8px; background: #000; overflow: hidden;
+    position: relative;
+  }
+  #status {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    color: #9aa6c4; pointer-events: none;
+  }
+  p { margin: 0; color: #9aa6c4; font-size: 14px; text-align: center; max-width: 640px; }
+  .como { color: #e8ecf5; font-size: 15px; }
+  kbd { background: #1c2438; border: 1px solid #2b3550; border-radius: 4px; padding: 0 5px; font: 13px/1.6 ui-monospace, monospace; }
+</style>
+</head>
+<body>
+  <h1>T-Angle</h1>
+  <div id="tela"><div id="status">Carregando o Java no navegador… (a primeira vez demora um pouco)</div></div>
+  <p class="como">Clique em <b>Run</b> e depois na tela do jogo. Menu: setas e <kbd>Enter</kbd>, <kbd>Esc</kbd> volta.<br>
+  Jogador 1: <kbd>W</kbd> move, <kbd>Q</kbd> <kbd>E</kbd> atiram · Jogador 2: <kbd>B</kbd>, <kbd>V</kbd> <kbd>N</kbd> ·
+  Jogador 3: <kbd>O</kbd>, <kbd>I</kbd> <kbd>P</kbd> · Jogador 4: <kbd>↓</kbd>, <kbd>←</kbd> <kbd>→</kbd></p>
+  <p>Jogo feito em Greenfoot em 2012, rodando no navegador pelo CheerpJ (Java em WebAssembly).</p>
+  <script src="https://cjrtnc.leaningtech.com/4.2/loader.js"></script>
+  <script type="module">
+    const tela = document.getElementById('tela');
+    const status = document.getElementById('status');
+    try {
+      await cheerpjInit({ version: 8 });
+      cheerpjCreateDisplay(-1, -1, tela);
+      status.remove();
+      await cheerpjRunJar('/app/T-Angle.jar');
+    } catch (e) {
+      status.textContent = 'Não foi possível iniciar o jogo: ' + e;
+      console.error(e);
+    }
+  </script>
+</body>
+</html>
